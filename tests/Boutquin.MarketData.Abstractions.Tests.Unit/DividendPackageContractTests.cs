@@ -32,7 +32,7 @@ public sealed class DividendPackageContractTests
 
     [Theory]
     [InlineData("https://github.com/boutquin/Boutquin.MarketData/blob/main/docs/dividends.md", true)]
-    [InlineData("https://github.com/boutquin/Boutquin.MarketData/blob/v3.0.0/docs/dividends.md", true)]
+    [InlineData("https://github.com/boutquin/Boutquin.MarketData/blob/v3.1.0/docs/dividends.md", true)]
     [InlineData("https://github.com/boutquin/Boutquin.MarketData/blob/v3.0.1/docs/dividends.md", false)]
     [InlineData("https://example.invalid/docs/dividends.md", false)]
     [InlineData("http://github.com/boutquin/Boutquin.MarketData/blob/main/docs/dividends.md", false)]
@@ -66,7 +66,7 @@ public sealed class DividendPackageContractTests
         using var reader = new ZipArchive(stream, ZipArchiveMode.Read);
 
         LinkResolves("docs/dividends.md", "README.md", reader).Should().BeTrue();
-        LinkResolves("../../docs/dividends.md", "lib/net10.0/package.xml", reader).Should().BeTrue();
+        LinkResolves("../../docs/dividends.md", "lib/net11.0/package.xml", reader).Should().BeTrue();
     }
 
     [Fact]
@@ -142,7 +142,7 @@ public sealed class DividendPackageContractTests
             using var archive = ZipFile.OpenRead(package);
 
             const string readmeEntry = "README.md";
-            const string xmlEntry = "lib/net10.0/Boutquin.MarketData.Abstractions.xml";
+            const string xmlEntry = "lib/net11.0/Boutquin.MarketData.Abstractions.xml";
             var readme = ReadEntry(archive, readmeEntry);
             var xml = ReadEntry(archive, xmlEntry);
             var readmeTarget = Regex.Match(
@@ -248,7 +248,7 @@ public sealed class DividendPackageContractTests
         if (Uri.TryCreate(target, UriKind.Absolute, out var uri))
         {
             return string.Equals(uri.AbsoluteUri, CanonicalDividendGuide, StringComparison.Ordinal)
-                || string.Equals(uri.AbsoluteUri, "https://github.com/boutquin/Boutquin.MarketData/blob/v3.0.0/docs/dividends.md", StringComparison.Ordinal);
+                || string.Equals(uri.AbsoluteUri, "https://github.com/boutquin/Boutquin.MarketData/blob/v3.1.0/docs/dividends.md", StringComparison.Ordinal);
         }
 
         var resolvedSegments = originEntry.Split('/').SkipLast(1).ToList();

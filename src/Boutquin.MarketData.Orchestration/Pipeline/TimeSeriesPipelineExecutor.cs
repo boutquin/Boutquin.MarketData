@@ -601,7 +601,7 @@ internal sealed class TimeSeriesPipelineExecutor
 
                 await gapFill(gapRequest, cancellationToken).ConfigureAwait(false);
                 var source = new TimeSeriesSourceMetadata(gap.From, gap.To,
-                    acceptedMetadata!.Issues, acceptedMetadata.Provenance);
+                    acceptedMetadata!.Issues, acceptedMetadata.Provenance, acceptedMetadata.Coverage.WeeklyObservationDay);
                 await recoveryMetadata.RecordSourceAsync(sourceIdentity, source, cancellationToken).ConfigureAwait(false);
                 sourceMetadata.Add(source);
                 appendedAny = true;
@@ -1344,6 +1344,37 @@ internal sealed class TimeSeriesPipelineExecutor
         return new DataCoverage(requestedDays, coveredDays, missingDays, (decimal)coveredDays / requestedDays);
     }
 
+    private static DataCoverage? WeeklySeriesCoverage<TRecord>(DateRange range, IReadOnlyList<TRecord> records,
+        IReadOnlyList<TimeSeriesSourceMetadata> sources) where TRecord : IHasDate
+    {
+        if (sources[0].WeeklyObservationDay is not { } day || !Enum.IsDefined(day) ||
+            sources.Any(s => s.WeeklyObservationDay != day))
+        {
+            return null;
+        }
+        // A newly observed window cannot establish a cadence for unrelated legacy rows.
+        var spans = MergeRanges(sources.Select(s => new DateRange(s.From, s.To)).ToList());
+        if (spans.Count != 1 || spans[0].From > range.From || spans[0].To < range.To)
+        {
+            return null;
+        }
+        var seen = new HashSet<DateOnly>();
+        foreach (var record in records)
+        {
+            var date = record.Date;
+            if (date < range.From || date > range.To || date.DayOfWeek != day || !seen.Add(date))
+            {
+                return null;
+            }
+        }
+        int first = range.From.DayNumber + ((int)day - (int)range.From.DayOfWeek + 7) % 7;
+        int expected = first > range.To.DayNumber ? 0 : (range.To.DayNumber - first) / 7 + 1;
+        return new DataCoverage(expected, seen.Count, expected - seen.Count, expected == 0 ? 1m : (decimal)seen.Count / expected)
+        {
+            WeeklyObservationDay = day
+        };
+    }
+
     private DataEnvelope<IReadOnlyList<TRecord>> BuildEnvelope<TRecord>(
         IDataRequest request,
         IReadOnlyList<TRecord> records,
@@ -1357,6 +1388,11 @@ internal sealed class TimeSeriesPipelineExecutor
     {
         var returned = records.Count;
         var requestedDays = request.Range.To.DayNumber - request.Range.From.DayNumber + 1;
+        if (sourceCoverage is null && request is EconomicSeriesRequest { Frequency: DataFrequency.Weekly } &&
+            failingRange is null && !quarantined && sourceMetadata is { Count: > 0 })
+        {
+            sourceCoverage = WeeklySeriesCoverage(request.Range, records, sourceMetadata);
+        }
         var coverage = sourceCoverage
             ?? (sourceConfirmedComplete
                 ? new DataCoverage(returned, returned, 0, 1.0m)

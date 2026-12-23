@@ -17,6 +17,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 using Boutquin.MarketData.Abstractions.Provenance;
 using Boutquin.MarketData.Abstractions.Results;
@@ -261,4 +262,5 @@ internal sealed record TimeSeriesSourceMetadata(
     DateOnly From,
     DateOnly To,
     IReadOnlyList<DataIssue> Issues,
-    IReadOnlyList<DataProvenance> Provenance);
+    IReadOnlyList<DataProvenance> Provenance,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DayOfWeek? WeeklyObservationDay = null);

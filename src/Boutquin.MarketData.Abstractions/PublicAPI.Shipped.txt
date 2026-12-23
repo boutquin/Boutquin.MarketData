@@ -825,6 +825,21 @@ Boutquin.MarketData.Abstractions.Requests.RequestContext.Equals(Boutquin.MarketD
 Boutquin.MarketData.Abstractions.Requests.RequestContext.RequestContext(System.Guid CorrelationId, System.DateTimeOffset RequestedAtUtc) -> void
 Boutquin.MarketData.Abstractions.Requests.RequestContext.RequestedAtUtc.get -> System.DateTimeOffset
 Boutquin.MarketData.Abstractions.Requests.RequestContext.RequestedAtUtc.init -> void
+Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest
+Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.<Clone>$() -> Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest!
+Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.DatasetKey.get -> string!
+Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.Deconstruct(out System.Collections.Generic.IReadOnlyList<Boutquin.MarketData.Abstractions.ReferenceData.Symbol>! Symbols, out Boutquin.Domain.ValueObjects.DateRange Range) -> void
+Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.Equals(Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest? other) -> bool
+Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.Exchange.get -> Boutquin.MarketData.Abstractions.ReferenceData.ExchangeCode?
+Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.Exchange.init -> void
+Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.Frequency.get -> Boutquin.MarketData.Abstractions.Requests.DataFrequency
+Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.PartitionKeys.get -> System.Collections.Generic.IReadOnlyList<Boutquin.MarketData.Abstractions.ReferenceData.Symbol>!
+Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.Range.get -> Boutquin.Domain.ValueObjects.DateRange
+Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.Range.init -> void
+Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.SplitHistoryRequest(System.Collections.Generic.IReadOnlyList<Boutquin.MarketData.Abstractions.ReferenceData.Symbol>! Symbols, Boutquin.Domain.ValueObjects.DateRange Range) -> void
+Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.Symbols.get -> System.Collections.Generic.IReadOnlyList<Boutquin.MarketData.Abstractions.ReferenceData.Symbol>!
+Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.Symbols.init -> void
+Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.WithRange(Boutquin.Domain.ValueObjects.DateRange range) -> Boutquin.MarketData.Abstractions.Contracts.IDataRequest!
 Boutquin.MarketData.Abstractions.Requests.YieldCurveQuoteRequest
 Boutquin.MarketData.Abstractions.Requests.YieldCurveQuoteRequest.<Clone>$() -> Boutquin.MarketData.Abstractions.Requests.YieldCurveQuoteRequest!
 Boutquin.MarketData.Abstractions.Requests.YieldCurveQuoteRequest.AsOfDate.get -> System.DateOnly
@@ -859,6 +874,8 @@ Boutquin.MarketData.Abstractions.Results.DataCoverage.RequestedPoints.init -> vo
 Boutquin.MarketData.Abstractions.Results.DataCoverage.ReturnedPoints.get -> int
 Boutquin.MarketData.Abstractions.Results.DataCoverage.ReturnedPoints.init -> void
 Boutquin.MarketData.Abstractions.Results.DataCoverage.Status.get -> Boutquin.MarketData.Abstractions.Results.CompletenessStatus
+Boutquin.MarketData.Abstractions.Results.DataCoverage.WeeklyObservationDay.get -> System.DayOfWeek?
+Boutquin.MarketData.Abstractions.Results.DataCoverage.WeeklyObservationDay.init -> void
 Boutquin.MarketData.Abstractions.Results.DataEnvelope<TPayload>
 Boutquin.MarketData.Abstractions.Results.DataEnvelope<TPayload>.<Clone>$() -> Boutquin.MarketData.Abstractions.Results.DataEnvelope<TPayload>!
 Boutquin.MarketData.Abstractions.Results.DataEnvelope<TPayload>.Coverage.get -> Boutquin.MarketData.Abstractions.Results.DataCoverage!
@@ -1036,6 +1053,9 @@ override Boutquin.MarketData.Abstractions.Requests.PriceHistoryRequest.ToString(
 override Boutquin.MarketData.Abstractions.Requests.RequestContext.Equals(object? obj) -> bool
 override Boutquin.MarketData.Abstractions.Requests.RequestContext.GetHashCode() -> int
 override Boutquin.MarketData.Abstractions.Requests.RequestContext.ToString() -> string!
+override Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.Equals(object? obj) -> bool
+override Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.GetHashCode() -> int
+override Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.ToString() -> string!
 override Boutquin.MarketData.Abstractions.Requests.YieldCurveQuoteRequest.Equals(object? obj) -> bool
 override Boutquin.MarketData.Abstractions.Requests.YieldCurveQuoteRequest.GetHashCode() -> int
 override Boutquin.MarketData.Abstractions.Requests.YieldCurveQuoteRequest.ToString() -> string!
@@ -1258,6 +1278,8 @@ static Boutquin.MarketData.Abstractions.Requests.PriceHistoryRequest.operator ==
 static Boutquin.MarketData.Abstractions.Requests.RequestContext.Create() -> Boutquin.MarketData.Abstractions.Requests.RequestContext!
 static Boutquin.MarketData.Abstractions.Requests.RequestContext.operator !=(Boutquin.MarketData.Abstractions.Requests.RequestContext? left, Boutquin.MarketData.Abstractions.Requests.RequestContext? right) -> bool
 static Boutquin.MarketData.Abstractions.Requests.RequestContext.operator ==(Boutquin.MarketData.Abstractions.Requests.RequestContext? left, Boutquin.MarketData.Abstractions.Requests.RequestContext? right) -> bool
+static Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.operator !=(Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest? left, Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest? right) -> bool
+static Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest.operator ==(Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest? left, Boutquin.MarketData.Abstractions.Requests.SplitHistoryRequest? right) -> bool
 static Boutquin.MarketData.Abstractions.Requests.YieldCurveQuoteRequest.operator !=(Boutquin.MarketData.Abstractions.Requests.YieldCurveQuoteRequest? left, Boutquin.MarketData.Abstractions.Requests.YieldCurveQuoteRequest? right) -> bool
 static Boutquin.MarketData.Abstractions.Requests.YieldCurveQuoteRequest.operator ==(Boutquin.MarketData.Abstractions.Requests.YieldCurveQuoteRequest? left, Boutquin.MarketData.Abstractions.Requests.YieldCurveQuoteRequest? right) -> bool
 static Boutquin.MarketData.Abstractions.Results.CoverageComputation.Aggregate(System.Collections.Generic.IReadOnlyList<Boutquin.MarketData.Abstractions.Results.DataCoverage!>! coverages) -> Boutquin.MarketData.Abstractions.Results.DataCoverage!

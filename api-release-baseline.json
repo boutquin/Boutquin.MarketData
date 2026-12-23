@@ -1,7 +1,7 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "packages": {
-    "Boutquin.MarketData.Abstractions": "5fa3af0db4ebd6650be593f7920bbe5d6bac9fcc96724aa92f716a26c469ed3b",
+    "Boutquin.MarketData.Abstractions": "70c47efd9ea5b9d4a5af1a971578c02002fe1cfba5298d7e55296a6db6d03255",
     "Boutquin.MarketData.Cache": "6ad3fbb24a84cc77c178446c1ede302a1bcd82097f3ed278fc36e0ac034d1fe5",
     "Boutquin.MarketData.Calendars": "02a6fc2987318300f4cd8f152c6f10011000f43860c6c5bd05645a1f71c8bf03",
     "Boutquin.MarketData.Catalog": "3dbaa45674e22a6c3570951b416935fc2ccf276be35e4d1b840604d382129b07",

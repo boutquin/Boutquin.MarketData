@@ -408,7 +408,7 @@ already constructs stores generically from the record's own attributes.
 
 ## Storage dependency and Bloom configuration
 
-MarketData 3.0 uses published Storage 2.0.1 archives pinned in `dependency-source.json`. Value-log
+MarketData 3.1 uses published Storage 2.1.0 archives pinned in `dependency-source.json`. Value-log
 dispatch is disabled with `TimeSeriesValueLog = null`; row stores opt in using valid
 `ValueLogOptions`. The old `int.MaxValue` threshold is no longer valid.
 
@@ -452,3 +452,10 @@ Both row and columnar stores report missing or corrupt segments excluded at open
 The default `TimeSeriesWriteAheadLog` uses `GroupCommitBatchSize = 256`, `GroupCommitLatencyMs = 1` and `SegmentMaxBytes = 64 * 1024 * 1024`. The latency cap was 5 ms in earlier builds. Storage awaits each record’s commit, so the lower cap reduces waiting for serial appends; concurrent appends can still share a commit. Set `GroupCommitLatencyMs = 5` to retain the previous batching window. Changing the cap does not remove the durable commit wait.
 
 Legacy price imports require both a raw-basis request and `LegacyL2Snapshot.AttestsRawPriceBasis = true`. Set the attestation only after verifying the original bars are unadjusted; it does not transform adjusted data. See [the migration guide](migration-3.0.md).
+
+
+### Source-declared weekly economic series
+
+A scalar economic-series source can set `DataCoverage.WeeklyObservationDay` when exactly one observation is expected on each occurrence of a weekday. The LSM recovery metadata retains this declaration. For a mixed or cached weekly economic read, agreed source declarations covering the whole requested interval allow the pipeline to count the weekday from the inclusive start through the inclusive end. The payload must have unique in-range dates on that weekday. An expected day with no row counts as missing. A range containing no scheduled day can be complete with zero rows when the source confirms zero expected points, supplies provenance and reports no errors. A missing scheduled release keeps its existing fallback behavior.
+
+Leave the weekday unset for irregular release schedules. Earlier stored metadata and sources with unknown or conflicting weekdays keep their previous coverage behavior. Gregorian weekday cadence alone does not encode holidays, revisions or historical availability.

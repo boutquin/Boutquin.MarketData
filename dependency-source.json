@@ -4,79 +4,59 @@
   "publishedPackages": [
     {
       "id": "Boutquin.Domain",
-      "version": "1.0.1",
-      "file": "Boutquin.Domain.1.0.1.nupkg",
-      "sha256": "d420eea292b373e0ab655dd44df251c21c62a9fa8902e0549bc4012291bc67d5",
+      "version": "1.1.0",
+      "file": "Boutquin.Domain.1.1.0.nupkg",
+      "sha256": "f4ce9e5819e906578e3ef02527d73ab10349ebb5eed495b07889a6006cd57b6f",
       "sourceRepository": "https://github.com/boutquin/Boutquin.Domain",
-      "sourceCommit": "493b14ceccdbdec2880205961f3aea09d0100322",
+      "sourceCommit": "86fecf3c42e6d62c9df79950a9d2a0309fe694e6",
       "packageSource": "https://api.nuget.org/v3/index.json",
-      "downloadUrl": "https://api.nuget.org/v3-flatcontainer/boutquin.domain/1.0.1/boutquin.domain.1.0.1.nupkg",
-      "contentHash": "tT7PhmUGA3ziZCFX/6TafzJANtg1gP6V/HV+Dt6M6s1+8+NKYQHbIXQgbg8mpnXJCaIr7X+yy2Pa63SCqrb2Yw=="
-    }
-  ],
-  "preparedPackages": [
+      "downloadUrl": "https://api.nuget.org/v3-flatcontainer/boutquin.domain/1.1.0/boutquin.domain.1.1.0.nupkg",
+      "contentHash": "pEPPEFAKXV75+wob8yhIDV3uNyCUdK83qe5TbKxq+ki0h4A3gugNyC3Q6shKiyY+QfTxebtPwNfgJmyUZVUaqA=="
+    },
     {
       "id": "Boutquin.Storage.Domain",
-      "version": "2.0.1",
-      "file": "Boutquin.Storage.Domain.2.0.1.nupkg",
-      "sha256": "0cbe58efad7409a7f85b1a489c985155afd4e9bd3e76585c9b31f72a76a9fb36",
+      "version": "2.1.0",
+      "file": "Boutquin.Storage.Domain.2.1.0.nupkg",
+      "sha256": "766746771e730dc38a081afcbb1b6fe2c0dae911b6e52c80883e8568e9944d86",
       "sourceRepository": "https://github.com/boutquin/Boutquin.Storage",
-      "sourceCommit": "b25d820553b9b6ba956838a691fe53b624a2bb3e",
+      "sourceCommit": "2fea1c61a3ceef50388c4e9616d918641e54e6a7",
       "packageSource": "https://api.nuget.org/v3/index.json",
-      "downloadUrl": "https://api.nuget.org/v3-flatcontainer/boutquin.storage.domain/2.0.1/boutquin.storage.domain.2.0.1.nupkg",
-      "contentHash": "1A0Dn2pU1RFia0qLyfBx8ZfX5T/HCyiswx9MxRxPU6WI18omgqdeHbZKyZ7+3gxgKa7MfxLOAJFInxtPCEXGmQ==",
-      "payloadSha256": {
-        "_rels/.rels": "cbca3b28afbac2e3a657224e21ae1136372a38df0b1c5385e5e30dceca41f50d",
-        "Boutquin.Storage.Domain.nuspec": "799f52b9d3ad654a4b9ff602b0575dedcdb51abbeb4a3f06eafd9686b856b07e",
-        "icon.png": "edfefc00c663ac7bc6894ee62195201f98d688a6b435225d4eb66c9236d93d4a",
-        "README.md": "8ab5068a29f5bc14fd6009ac6db029dc3a1a1ae5e46ef499b9e5651e5a135432",
-        "lib/net10.0/Boutquin.Storage.Domain.dll": "a86fdb11c459683dcaa5ad16288dbb2cb6e18c7764fd24ae7b344b08df147a6e",
-        "lib/net10.0/Boutquin.Storage.Domain.xml": "6d214310601d2f51eaafc970403c14364757f7e1ea2216b38b7a7b244f92b400",
-        "[Content_Types].xml": "b858fadd5794c5a53fcbaa7a45db7aa5f6ab1fd173ba71cc2625214ee1509c6a",
-        "package/services/metadata/core-properties/nuget.psmdcp": "a28ec1dae1d95132ba19561cf60f292924cdd14729d7307dbd552c79d2963610"
-      }
+      "downloadUrl": "https://api.nuget.org/v3-flatcontainer/boutquin.storage.domain/2.1.0/boutquin.storage.domain.2.1.0.nupkg",
+      "contentHash": "ix3AtghOi6NJwmwqzbQfza0OypoGDmsihpe1hsoK0AiB5ved7YLaJ1uxObH7FNMXW7D0ldm8cUs2BiXEfmZGCg==",
+      "assemblyEntries": [
+        "lib/net10.0/Boutquin.Storage.Domain.dll",
+        "lib/net11.0/Boutquin.Storage.Domain.dll"
+      ]
     },
     {
       "id": "Boutquin.Storage.Infrastructure",
-      "version": "2.0.1",
-      "file": "Boutquin.Storage.Infrastructure.2.0.1.nupkg",
-      "sha256": "840cf4245f77a3be21251c71722dec3d748b37030a5eb92d70570fa8ce0e626c",
+      "version": "2.1.0",
+      "file": "Boutquin.Storage.Infrastructure.2.1.0.nupkg",
+      "sha256": "6eac50b64054691c0930c164f6629d47a16ae5bd62d1d081ea7fbeca158bba19",
       "sourceRepository": "https://github.com/boutquin/Boutquin.Storage",
-      "sourceCommit": "b25d820553b9b6ba956838a691fe53b624a2bb3e",
+      "sourceCommit": "2fea1c61a3ceef50388c4e9616d918641e54e6a7",
       "packageSource": "https://api.nuget.org/v3/index.json",
-      "downloadUrl": "https://api.nuget.org/v3-flatcontainer/boutquin.storage.infrastructure/2.0.1/boutquin.storage.infrastructure.2.0.1.nupkg",
-      "contentHash": "99oP+ier6RnsdHfVjbBFP4Lkg15C33vXvgX5WGQ4TwrM0R62TSLrCFu0SFYcvHDRYW/3MZSZlV4CEXmF3Ic8Dg==",
-      "payloadSha256": {
-        "_rels/.rels": "16f98fb38bd2270e7359e28a07bbeba5103d8330ccc3d3146f32de7099dd89e7",
-        "Boutquin.Storage.Infrastructure.nuspec": "e6cd398c62ea9efdfd497ef68ddf691525f09f2164c49557f6b69b5aa533a985",
-        "icon.png": "edfefc00c663ac7bc6894ee62195201f98d688a6b435225d4eb66c9236d93d4a",
-        "README.md": "8ab5068a29f5bc14fd6009ac6db029dc3a1a1ae5e46ef499b9e5651e5a135432",
-        "lib/net10.0/Boutquin.Storage.Infrastructure.dll": "ce05e7280edef5a9c13b754300809118c2ca1828bacee47df260aa71604ffb9c",
-        "lib/net10.0/Boutquin.Storage.Infrastructure.xml": "d0f7a01aa12482cf0195143bf589460f8b80367a632e69f5501ad52a165fd81a",
-        "[Content_Types].xml": "b858fadd5794c5a53fcbaa7a45db7aa5f6ab1fd173ba71cc2625214ee1509c6a",
-        "package/services/metadata/core-properties/nuget.psmdcp": "6f2a2056957b5c84ed38e4c1230ab01506a72276f8f13f8221ffc7a26f1ab8c7"
-      }
+      "downloadUrl": "https://api.nuget.org/v3-flatcontainer/boutquin.storage.infrastructure/2.1.0/boutquin.storage.infrastructure.2.1.0.nupkg",
+      "contentHash": "sENKzElFjwqzWLzTFo2WKJpaxEGxv2NE1ZuUesUKa5WvOnLR65ohOR8mU86UE9HzIxANd5vo9pUMpfK9M/BiQw==",
+      "assemblyEntries": [
+        "lib/net10.0/Boutquin.Storage.Infrastructure.dll",
+        "lib/net11.0/Boutquin.Storage.Infrastructure.dll"
+      ]
     },
     {
       "id": "Boutquin.Storage.SourceGenerator",
-      "version": "2.0.1",
-      "file": "Boutquin.Storage.SourceGenerator.2.0.1.nupkg",
-      "sha256": "3060dce17b65b691bd027797c37ca15461f29a9230ecf2547ebd38414bb1c1c4",
+      "version": "2.1.0",
+      "file": "Boutquin.Storage.SourceGenerator.2.1.0.nupkg",
+      "sha256": "23f788ac5f74e710da10c578a538ffb6395fd4bf25ca660fb8baee886df61e4d",
       "sourceRepository": "https://github.com/boutquin/Boutquin.Storage",
-      "sourceCommit": "b25d820553b9b6ba956838a691fe53b624a2bb3e",
+      "sourceCommit": "2fea1c61a3ceef50388c4e9616d918641e54e6a7",
       "packageSource": "https://api.nuget.org/v3/index.json",
-      "downloadUrl": "https://api.nuget.org/v3-flatcontainer/boutquin.storage.sourcegenerator/2.0.1/boutquin.storage.sourcegenerator.2.0.1.nupkg",
-      "contentHash": "o+Eb+eOl4HWNVUN64sd3jYWc2L9aKMT7zGX7dq5QxZEuC+MV2MOsy1JvLNdsxMzn02/uciSEkwnXtwBQa6IoxQ==",
-      "payloadSha256": {
-        "_rels/.rels": "95883e7ce5dc8fd23b4d631bc7cc4fec80187c360ee00871cd124fb1f11135be",
-        "Boutquin.Storage.SourceGenerator.nuspec": "c1e30f05e829dd0d432b9e467496faa16179d5c88e77c611a2dabac2b758b593",
-        "icon.png": "edfefc00c663ac7bc6894ee62195201f98d688a6b435225d4eb66c9236d93d4a",
-        "README.md": "8ab5068a29f5bc14fd6009ac6db029dc3a1a1ae5e46ef499b9e5651e5a135432",
-        "analyzers/dotnet/cs/Boutquin.Storage.SourceGenerator.CodeFixes.dll": "6beead1c88577c87e2c1ab707bf665af92fb72adf8dc9697c855170b4787861d",
-        "analyzers/dotnet/cs/Boutquin.Storage.SourceGenerator.dll": "93849645bf913bebd396cefbe24d602bf65381e0c2fe58e7c8673a79359c1089",
-        "[Content_Types].xml": "014be50bead1e534b5c4260670332bbcb06ae1ba2fd5ee8f297a47d7605c8765",
-        "package/services/metadata/core-properties/nuget.psmdcp": "4efcb20f697424ecd01427cace1a9bd1a5c2b98cafdad2687e4f0475890dea32"
-      }
+      "downloadUrl": "https://api.nuget.org/v3-flatcontainer/boutquin.storage.sourcegenerator/2.1.0/boutquin.storage.sourcegenerator.2.1.0.nupkg",
+      "contentHash": "5nCxbbLGA214B/Iob/Gpef9yllRCcxH+6616uaqi+PFHHZ+1rcK7y1nLN1WQ6IrJEGI3jPw0CAgprRnptnnBUA==",
+      "assemblyEntries": [
+        "analyzers/dotnet/cs/Boutquin.Storage.SourceGenerator.CodeFixes.dll",
+        "analyzers/dotnet/cs/Boutquin.Storage.SourceGenerator.dll"
+      ]
     }
   ]
 }

@@ -14,6 +14,8 @@
 //  limitations under the License.
 //
 
+using System.Text.Json.Serialization;
+
 namespace Boutquin.MarketData.Abstractions.Results;
 
 /// <summary>
@@ -39,6 +41,17 @@ public sealed record DataCoverage(
     int MissingPoints,
     decimal CoverageRatio)
 {
+    /// <summary>Optional publication weekday for a weekly series with one expected observation on every such date.</summary>
+    /// <remarks>Null leaves source cadence unspecified. Missing weekly observations count as gaps, including holidays.
+    /// Sources with irregular releases or a different holiday rule must leave this unset.</remarks>
+    /// <exception cref="ArgumentOutOfRangeException">The supplied weekday is outside the seven-day week.</exception>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DayOfWeek? WeeklyObservationDay
+    {
+        get;
+        init => field = value is { } day && !Enum.IsDefined(day) ? throw new ArgumentOutOfRangeException(nameof(value)) : value;
+    }
+
     /// <summary>
     /// Discrete completeness classification derived from <see cref="CoverageRatio"/>.
     /// </summary>

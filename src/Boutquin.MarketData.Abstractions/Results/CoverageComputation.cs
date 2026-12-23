@@ -99,6 +99,7 @@ public static class CoverageComputation
         long totalRequested = 0;
         long totalReturned = 0;
         long totalCovered = 0;
+        var weekday = coverages[0].WeeklyObservationDay;
         for (var i = 0; i < coverages.Count; i++)
         {
             var coverage = coverages[i];
@@ -107,6 +108,10 @@ public static class CoverageComputation
                 throw new ArgumentOutOfRangeException(nameof(coverages), "Coverage point counts must be non-negative.");
             }
 
+            if (coverage.WeeklyObservationDay != weekday)
+            {
+                weekday = null;
+            }
             totalRequested += coverage.RequestedPoints;
             totalReturned += coverage.ReturnedPoints;
             // Source-certified empty dates are covered even though they produce no records.
@@ -123,7 +128,8 @@ public static class CoverageComputation
             checked((int)totalRequested),
             checked((int)totalReturned),
             checked((int)totalMissing),
-            ratio);
+            ratio)
+        { WeeklyObservationDay = weekday };
     }
 
     /// <summary>

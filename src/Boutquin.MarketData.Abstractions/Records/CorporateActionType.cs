@@ -27,8 +27,13 @@ public enum CorporateActionType
     CashDividend,
 
     /// <summary>
-    /// A forward or reverse stock split. <see cref="CorporateAction.Factor"/> is the split ratio
-    /// (e.g., 4.0 for a 4-for-1 split, 0.5 for a 1-for-2 reverse split).
+    /// A forward or reverse stock split. <see cref="CorporateAction.Factor"/> is new shares per old
+    /// share and is greater than zero (4.0 for a 4-for-1 split, 0.5 for a 1-for-2 reverse split);
+    /// <see cref="CorporateAction.Amount"/> and <see cref="CorporateAction.Currency"/> are
+    /// <see langword="null"/>. The split applies between the last bar dated before
+    /// <see cref="CorporateAction.EffectiveDate"/> and the first bar dated on or after it. Prices
+    /// and per-share cash dated before the split, divided by the factor, and share counts,
+    /// multiplied by it, are restated on the post-split basis.
     /// </summary>
     Split,
 

@@ -107,7 +107,7 @@ def main():
     consumer=work/'package-consumer'
     if consumer.exists(): raise ValueError('Use a fresh consumer directory; do not reuse a warmed run')
     shutil.copytree(ROOT/'tests/Boutquin.MarketData.Tests.Integration',consumer,ignore=shutil.ignore_patterns('bin','obj'))
-    props='<Project><PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors><NoWarn>CA2007</NoWarn><ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally></PropertyGroup><ItemGroup><Using Include="Boutquin.Domain.ValueObjects" /></ItemGroup></Project>'
+    props='<Project><PropertyGroup><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors><NoWarn>CA2007</NoWarn><ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally></PropertyGroup><ItemGroup><Using Include="Boutquin.Domain.ValueObjects" /></ItemGroup></Project>'
     (consumer/'Directory.Build.props').write_text(props)
     (consumer/'Directory.Build.targets').write_text('<Project />')
     (consumer/'Directory.Packages.props').write_text('<Project />')

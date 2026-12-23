@@ -34,6 +34,9 @@ class PreparedDependenciesTests(unittest.TestCase):
 
     def test_public_signing_requires_verifier_and_exact_payload(self):
         with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {}, clear=True):
+            self.addCleanup(patch.stopall)
+            patch.object(check, 'ROOT', Path(d)).start()
+            (Path(d) / 'dependency-source.json').write_text('{}')
             path = Path(d) / 'package.nupkg'
             item = {'id': 'example', 'sha256': '0' * 64,
                     'payloadSha256': {'payload': hashlib.sha256(b'original').hexdigest()}}

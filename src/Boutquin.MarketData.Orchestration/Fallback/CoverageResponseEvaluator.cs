@@ -15,6 +15,8 @@
 //
 
 using Boutquin.MarketData.Abstractions.Contracts;
+using Boutquin.MarketData.Abstractions.Diagnostics;
+using Boutquin.MarketData.Abstractions.Records;
 using Boutquin.MarketData.Abstractions.Results;
 
 namespace Boutquin.MarketData.Orchestration.Fallback;
@@ -82,6 +84,14 @@ public sealed class CoverageResponseEvaluator<TRecord>
         {
             reason = "Adapter returned a null envelope";
             return false;
+        }
+
+        if (response.Payload is { Count: 0 } && typeof(TRecord) == typeof(ScalarObservation) &&
+            response.Coverage is { WeeklyObservationDay: not null, RequestedPoints: 0, ReturnedPoints: 0, MissingPoints: 0, CoverageRatio: 1m } &&
+            response.Provenance.Count > 0 && !response.Issues.Any(i => i.Severity == IssueSeverity.Error))
+        {
+            reason = null;
+            return true;
         }
 
         if (response.Payload is null || response.Payload.Count == 0)

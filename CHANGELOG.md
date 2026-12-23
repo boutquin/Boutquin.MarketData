@@ -6,10 +6,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [3.1.0] — 2026-12-23
+
+Additive release: existing 3.0.0 callers need no code change. Every package now requires `Boutquin.Domain` 1.1.0, so it cannot be combined with packages that require exactly 1.0.1.
+
 ### Added
 
-- .NET 11 builds alongside .NET 10, with target-specific stable dependency versions and tests for both frameworks.
+- .NET 11 builds alongside .NET 10, with tests for both frameworks.
+- **`SplitHistoryRequest`** returns one `CorporateAction` per stock split through `IDataPipeline`. Its `DatasetKey` is `splits/` plus the dividend request's collision-safe symbol encoding (and `/` plus `Exchange` when set), so it never shares a cache entry with another request returning `CorporateAction`.
+- **Empty split windows are cached:** an authoritative complete empty `SplitHistoryRequest` answer is written to the snapshot tier like an empty dividend window, so a symbol that never splits is not re-fetched on every request; a Missing or Partial empty answer stays retryable.
+- **Split-history batch partitioning:** `AddMarketDataKernel` splits a multi-symbol `SplitHistoryRequest` into single-symbol requests before adapter selection. A host-registered `IRequestPartitioner<SplitHistoryRequest>` still wins.
+- **Empty corporate-action windows succeed:** `AddMarketDataKernel` registers a `CorporateAction` response evaluator that accepts an empty payload with `Complete` coverage, so a symbol with no split in the window is an empty success rather than `PARTITION_FAILED`. Empty payloads with `Partial` or `Missing` coverage still fall back. A host-registered evaluator still wins.
+- **`DataCoverage.WeeklyObservationDay`** lets a source of weekly economic data name the weekday on which it publishes. The time-series cache keeps the declaration, counts the expected observations of a cached window from it, and accepts a window that contains no publication day as complete with no rows. Sources that leave it unset behave as before. See [the time-series cache guide](docs/time-series-cache.md).
+- **`docs/splits.md`** documents split factor and effective-date semantics, the empty-window rule, and a worked example carrying a cash dividend, a price and a holding across a 4-for-1 split.
 
+### Changed
+
+- Use published Boutquin.Storage 2.1.0 and Boutquin.Domain 1.1.0. Neither changes a stored format, so existing caches stay readable. With Storage 2.1.0, a flush waits until every pending write is on disk.
+- Update Microsoft.Extensions packages to 11.0.1 and refresh other third-party build, test and runtime dependencies to their latest compatible versions.
+- `CorporateAction` and `CorporateActionType.Split` documentation states the split contract: `Factor` is new shares per old share and greater than zero, `Amount` and `Currency` are null, and the split applies between the last bar before `EffectiveDate` and the first bar on or after it. No signature changes.
+- Assembly version stays 3.0.0.0; file version advances to 3.1.0.0.
 
 ## [3.0.0] — 2026-11-08
 

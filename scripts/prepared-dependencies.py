@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+PRIVATE_FEED = 'https://nuget.pkg.github.com/boutquin/index.json'
 
 
 def candidate_feed():
@@ -22,10 +23,15 @@ def source(item):
     return str(feed) if feed else item['packageSource']
 
 
+def is_sealed(item):
+    """Private inputs carry no nuget.org signature; their exact archive hash is the check."""
+    return candidate_feed() is not None or item.get('packageSource') == PRIVATE_FEED
+
+
 def verify(item, path):
     content = path.read_bytes()
     digest = hashlib.sha256(content).hexdigest()
-    if candidate_feed() is not None:
+    if is_sealed(item):
         if digest != item['sha256']:
             raise ValueError('Prepared archive bytes changed: ' + item['id'])
     else:

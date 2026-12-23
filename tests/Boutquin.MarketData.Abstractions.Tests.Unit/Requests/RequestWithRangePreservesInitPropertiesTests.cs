@@ -30,7 +30,7 @@ public sealed class RequestWithRangePreservesInitPropertiesTests
     public void RequestWithRangePreservesInitProperties()
     {
         var types = typeof(IDataRequest).Assembly.GetTypes().Where(type => !type.IsAbstract && typeof(IDataRequest).IsAssignableFrom(type)).ToArray();
-        types.Should().HaveCount(10);
+        types.Should().HaveCount(11);
         var range = new DateRange(new DateOnly(2026, 2, 2), new DateOnly(2026, 2, 6));
         foreach (var type in types)
         {

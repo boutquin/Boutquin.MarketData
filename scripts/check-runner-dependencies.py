@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+PRIVATE_FEED = "https://nuget.pkg.github.com/boutquin/index.json"
 
 
 def verify_archive(item, path):
@@ -21,6 +22,13 @@ def verify_archive(item, path):
     elif hashlib.sha256(content).hexdigest() != item["sha256"]:
         raise ValueError(f"Package SHA-256 mismatch: {item['id']}")
     with zipfile.ZipFile(path) as archive:
+        if "sealedPayloadSha256" in item:
+            entries = archive.namelist()
+            actual_payload = {n: hashlib.sha256(archive.read(n)).hexdigest()
+                              for n in entries if n != ".signature.p7s"}
+            if (len(entries) != len(set(entries)) or ".signature.p7s" not in entries
+                    or actual_payload != item["sealedPayloadSha256"]):
+                raise ValueError("Published payload differs from sealed candidate: " + item["id"])
         names = [n for n in archive.namelist() if n.endswith(".nuspec")]
         if len(names) != 1:
             raise ValueError("Expected exactly one package nuspec")
@@ -61,6 +69,12 @@ def verify_mappings(lock):
         public_ids = {p["id"] for p in lock.get("publishedPackages", [])}
         if sources.get("nuget.org") != "https://api.nuget.org/v3/index.json" or not public_ids.issubset(mappings.get("nuget.org", set())):
             raise ValueError("Published packages require exact nuget.org mappings")
+        private_ids = {p["id"] for p in lock.get("preparedPackages", [])}
+        if (mappings.get("github", set()) != private_ids or private_ids.intersection(mappings.get("nuget.org", set()))
+                or (private_ids and sources.get("github") != PRIVATE_FEED)):
+            raise ValueError("Prepared packages require the exact private feed mapping")
+        if set(sources) - {"nuget.org", "github"}:
+            raise ValueError("Only nuget.org and the private feed may supply packages")
 
 
 def verify(feed, packages=None):

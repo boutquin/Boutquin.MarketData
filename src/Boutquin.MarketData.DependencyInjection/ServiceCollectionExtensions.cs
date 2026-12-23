@@ -352,7 +352,8 @@ public static class ServiceCollectionExtensions
         // Dividend fallback-acceptance rule. The pipeline resolves a per-record-type
         // IFallbackResponseEvaluator and only falls back to CoverageResponseEvaluator<TRecord>
         // when none is registered, so this closed registration re-decides exactly one record
-        // type's empty-payload case and leaves the other nine on the default, untouched.
+        // type's empty-payload case and leaves the others on the default (CorporateAction has its
+        // own rule below).
         //
         // Why dividends need their own rule: the default rejects an empty payload BEFORE it
         // consults coverage, which is correct for a series where every trading day in range owes
@@ -372,6 +373,22 @@ public static class ServiceCollectionExtensions
         // consumer-supplied partitioning policy registered before the kernel composition root.
         services.TryAddSingleton<IRequestPartitioner<DividendHistoryRequest>,
             DividendHistoryRequestPartitioner>();
+
+        // Corporate-action fallback-acceptance rule, for the same reason as dividends: splits are
+        // event-sparse, so a symbol that did not split in the window legitimately returns zero
+        // records and must not be reported as a failed partition. The registration is closed over
+        // the record type, so it covers every request returning CorporateAction — split history
+        // and any later event request. See CorporateActionWindowResponseEvaluator.
+        //
+        // TryAddSingleton so a host-registered rule wins.
+        services.TryAddSingleton<IFallbackResponseEvaluator<DataEnvelope<IReadOnlyList<CorporateAction>>>>(
+            new CorporateActionWindowResponseEvaluator());
+
+        // Split adapters serve one symbol per response, like dividend adapters. Split the public
+        // batch before adapter selection so each partition's provenance travels with its records.
+        // TryAdd preserves a consumer-supplied partitioning policy.
+        services.TryAddSingleton<IRequestPartitioner<SplitHistoryRequest>,
+            SplitHistoryRequestPartitioner>();
 
         // Segment-root precedence: an explicit timeSeriesDirectory parameter wins (unchanged
         // behavior); otherwise a non-default TimeSeriesSegmentRootPath option is honored; otherwise

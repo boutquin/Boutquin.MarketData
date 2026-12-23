@@ -512,10 +512,12 @@ public sealed class DataPipeline : IDataPipeline
         // tier may turn a transient partition failure into an authoritative whole-request hit.
         var cacheIsAuthoritative = !partitionFailed;
 
-        var isAuthoritativeEmptyDividendWindow = request is DividendHistoryRequest
+        // Event series (dividends, splits) answer most windows with no records; a complete empty answer is
+        // authoritative and is cached like any other, so a symbol that never splits is not re-fetched every time.
+        var isAuthoritativeEmptyEventWindow = (request is DividendHistoryRequest || request is SplitHistoryRequest)
             && coverage.Status == CompletenessStatus.Complete;
         if (writeThrough is not null
-            && (allRecords.Count > 0 || isAuthoritativeEmptyDividendWindow)
+            && (allRecords.Count > 0 || isAuthoritativeEmptyEventWindow)
             && cacheIsAuthoritative)
         {
             var snapshotEnvelope = new SnapshotEnvelope<IReadOnlyList<TRecord>>(

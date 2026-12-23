@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory(prefix='price-doc-examples-', dir=artifacts) as
     (directory / 'Directory.Packages.props').write_text('<Project />')
     project = ET.Element('Project', Sdk='Microsoft.NET.Sdk')
     props = ET.SubElement(project, 'PropertyGroup')
-    for key, value in dict(TargetFramework='net10.0', Nullable='enable', ImplicitUsings='enable', TreatWarningsAsErrors='true').items():
+    for key, value in dict(TargetFramework='net11.0', Nullable='enable', ImplicitUsings='enable', TreatWarningsAsErrors='true').items():
         ET.SubElement(props, key).text = value
     group = ET.SubElement(project, 'ItemGroup')
     ET.SubElement(group, 'ProjectReference', Include=str(ROOT / 'src/Boutquin.MarketData.Abstractions/Boutquin.MarketData.Abstractions.csproj'))

@@ -182,8 +182,15 @@ Three details the example is chosen to make explicit:
    A missing or non-positive as-of price makes the yield unavailable; reject or
    propagate that missing observation rather than fabricating a market value of zero.
 
+The example assumes no split inside the window. Amounts are listed on the share
+basis current on each ex-date, so a window that spans a split must restate the
+earlier payments before summing them — see [Split History](splits.md) for the
+split record and a worked example across a 4-for-1 split.
+
 ## Related
 
+- [Split History](splits.md) — split events, factor semantics, and restating
+  listed cash, prices and holdings across a split.
 - [Default Normalizer Registration](normalization.md) — what each of the nine
   shipped normalizers does, the opt-in flag, and per-record override/opt-out recipes.
 - [Time-Series Store Cache Tier](time-series-cache.md) — the opt-in gap-fill
