@@ -87,7 +87,44 @@ def dependency_violations(document, lock):
     return errors
 
 
+GATE_STEP = {
+    "name": "The tagged commit passed on Linux, macOS and Windows",
+    "env": {"GITHUB_TOKEN": "${{ github.token }}"},
+    "run": 'python3 eng/tested-on-three-systems.py "$(git rev-parse HEAD)"',
+}
+
+
+def publish_violations(document):
+    """publish.yml stops before the upload unless the tagged commit is green on three platforms."""
+    errors, job = [], document.get("jobs", {}).get("publish", {})
+    steps = job.get("steps", [])
+    uploads = [number for number, step in enumerate(steps) if "nuget push" in step.get("run", "") or "NuGet/login" in step.get("uses", "")]
+    if steps.count(GATE_STEP) != 1 or not uploads or steps.index(GATE_STEP) > min(uploads):
+        errors.append("Three green platforms must be required before publication")
+    if job.get("permissions", {}).get("checks") != "read":
+        errors.append("The publication gate must be able to read the check runs")
+    if "continue-on-error" in job or set(document.get("jobs", {})) != {"publish"}:
+        errors.append("Only the gated job may publish")
+    return errors
+
+
 class WorkflowContractTests(unittest.TestCase):
+    def test_nothing_is_published_without_three_green_platforms(self):
+        document = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github/workflows/publish.yml").read_text(encoding="utf-8"))
+        self.assertEqual([], publish_violations(document))
+        gate = document["jobs"]["publish"]["steps"].index(GATE_STEP)
+        for mutation in (
+            lambda job: job["steps"].pop(gate),
+            lambda job: job["steps"].append(job["steps"].pop(gate)),
+            lambda job: job["steps"][gate].update({"continue-on-error": True}),
+            lambda job: job["steps"][gate].update({"if": "false"}),
+            lambda job: job["steps"][gate].update(run="echo ok"),
+            lambda job: job["permissions"].pop("checks"),
+        ):
+            changed = copy.deepcopy(document)
+            mutation(changed["jobs"]["publish"])
+            self.assertTrue(publish_violations(changed))
+
     def test_real_workflows_reject_missing_moved_or_substituted_dependency_source(self):
         root = Path(__file__).resolve().parents[1]
         lock = json.loads((root / "dependency-source.json").read_text(encoding="utf-8"))
